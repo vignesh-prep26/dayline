@@ -197,7 +197,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 const Text('Dayline', style: T.h3),
                 const SizedBox(height: 6),
                 Text(
-                  'Five tracks for 2027: FMGE, trading concepts, trading career, family, and your own health and mind. One screen to log the day.',
+                  'Six tracks for 2027: FMGE, trading concepts, trading career with a trade journal, family, your own health and mind, and social media output. One screen to log the day.',
                   style: T.small,
                 ),
               ],

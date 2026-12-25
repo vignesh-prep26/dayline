@@ -118,7 +118,7 @@ class PeopleView extends StatelessWidget {
                           Text(
                             p.notes.isEmpty
                                 ? 'No notes yet'
-                                : '${p.notes.length} note${p.notes.length == 1 ? '' : 's'} · ${p.notes.last.text}',
+                                : '${p.notes.length} note${p.notes.length == 1 ? '' : 's'} · ${([...p.notes]..sort((a, b) => b.date.compareTo(a.date))).first.text}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: T.small,

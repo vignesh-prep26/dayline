@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:dayline/data.dart';
 import 'package:dayline/main.dart';
 import 'package:dayline/meta.dart';
+import 'package:dayline/pages/journal_page.dart';
 import 'package:dayline/pages/settings_page.dart';
 import 'package:dayline/pages/track_page.dart';
 import 'package:dayline/theme.dart';
@@ -83,8 +84,36 @@ void main() {
     final store = Store()..seedDemo();
     await pump(tester, Shell(store: store, update: null));
     await tester.tap(find.text('Edit').first);
-    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Save'), findsOneWidget);
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/log_sheet.png'));
+  });
+
+  testWidgets('family people', (tester) async {
+    final store = Store()..seedDemo();
+    final info = infoFor('family');
+    await pump(tester, TrackPage(store: store, info: info, extras: extrasFor(store, info)));
+    await tester.tap(find.text('People'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await expectLater(
+        find.byType(MaterialApp), matchesGoldenFile('goldens/family_people.png'));
+  });
+
+  testWidgets('health thoughts', (tester) async {
+    final store = Store()..seedDemo();
+    final info = infoFor('health');
+    await pump(tester, TrackPage(store: store, info: info, extras: extrasFor(store, info)));
+    await tester.tap(find.text('Thoughts'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await expectLater(
+        find.byType(MaterialApp), matchesGoldenFile('goldens/health_thoughts.png'));
+  });
+
+  testWidgets('journal tab', (tester) async {
+    final store = Store()..seedDemo();
+    await pump(tester, JournalTab(store: store));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/journal.png'));
   });
 
   testWidgets('settings', (tester) async {

@@ -212,15 +212,14 @@ class _EntrySheetState extends State<EntrySheet> {
             Row(
               children: [
                 for (var i = 1; i <= 5; i++)
-                  Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.only(right: i == 5 ? 0 : 8),
-                      child: _Choice(
-                        label: '$i',
-                        selected: _rating == i,
-                        color: color,
-                        onTap: () => setState(() => _rating = _rating == i ? null : i),
-                      ),
+                  Padding(
+                    padding: EdgeInsets.only(right: i == 5 ? 0 : 8),
+                    child: _Choice(
+                      label: '$i',
+                      width: 62,
+                      selected: _rating == i,
+                      color: color,
+                      onTap: () => setState(() => _rating = _rating == i ? null : i),
                     ),
                   ),
               ],
@@ -259,12 +258,14 @@ class _Choice extends StatelessWidget {
   final bool selected;
   final Color color;
   final VoidCallback onTap;
+  final double? width;
 
   const _Choice({
     required this.label,
     required this.selected,
     required this.color,
     required this.onTap,
+    this.width,
   });
 
   @override
@@ -272,20 +273,20 @@ class _Choice extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        width: width,
+        alignment: width == null ? null : Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         decoration: BoxDecoration(
           color: selected ? color.withValues(alpha: 0.18) : C.surface2,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: selected ? color : Colors.transparent),
         ),
-        child: Center(
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w700,
-              color: selected ? color : C.muted,
-            ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w700,
+            color: selected ? color : C.muted,
           ),
         ),
       ),

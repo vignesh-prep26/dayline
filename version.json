@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "buildNumber": 1,
-  "apkUrl": "https://github.com/vignesh-prep26/dayline/releases/download/v1.0.0/dayline-1.0.0.apk",
-  "releaseNotes": "First release. Six tracks for 2027: FMGE subjects, trading concepts, trading career with a trade journal, family notes, health and mind, and social media output. One home screen to log the day, streaks per track, weekly social targets, and JSON/CSV export.",
+  "version": "1.0.1",
+  "buildNumber": 2,
+  "apkUrl": "https://github.com/vignesh-prep26/dayline/releases/download/v1.0.1/dayline-1.0.1.apk",
+  "releaseNotes": "Quick log sheet now lays out minutes and rating in a single row, the family list shows the newest note for each person, and the About text covers all six tracks.",
   "forceUpdate": false
 }
