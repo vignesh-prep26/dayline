@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../data.dart';
 import '../meta.dart';
@@ -76,6 +77,7 @@ class _EntrySheetState extends State<EntrySheet> {
       platform: _platforms.join(', '),
       formats: widget.info.formats.where(_formats.contains).toList(),
     );
+    HapticFeedback.lightImpact();
     if (e.isEmpty) {
       widget.store.removeEntry(widget.info.id, widget.date);
     } else {
@@ -92,29 +94,13 @@ class _EntrySheetState extends State<EntrySheet> {
   @override
   Widget build(BuildContext context) {
     final color = widget.info.color;
-    final inset = MediaQuery.of(context).viewInsets.bottom;
-    return Container(
-      decoration: const BoxDecoration(
-        color: C.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      ),
-      padding: EdgeInsets.fromLTRB(18, 14, 18, 18 + inset),
-      child: SingleChildScrollView(
-        child: Column(
+    return GlassSheet(
+      child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(
-              child: Container(
-                width: 38,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: C.line,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
-            const SizedBox(height: 14),
+            sheetHandle(),
+            const SizedBox(height: 12),
             Row(
               children: [
                 Icon(widget.info.icon, size: 18, color: color),
@@ -247,7 +233,6 @@ class _EntrySheetState extends State<EntrySheet> {
               TextButton(onPressed: _delete, child: const Text('Delete this entry')),
             ],
           ],
-        ),
       ),
     );
   }

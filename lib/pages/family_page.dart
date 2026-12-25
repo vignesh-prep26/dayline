@@ -80,7 +80,8 @@ class PeopleView extends StatelessWidget {
               child: AppCard(
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) => PersonPage(store: store, personId: p.id),
+                    builder: (_) =>
+                        AppBackground(child: PersonPage(store: store, personId: p.id)),
                   ),
                 ),
                 child: Row(

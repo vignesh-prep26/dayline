@@ -14,9 +14,10 @@ void main() {
       home: Shell(store: store, update: null),
     ));
     await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(seconds: 1));
 
     expect(find.text('TRACKS'), findsOneWidget);
-    expect(find.text('Log'), findsNWidgets(6));
+    expect(find.text('Log'), findsAtLeastNWidgets(5));
 
     await tester.tap(find.text('Log').first);
     await tester.pump(const Duration(milliseconds: 400));

@@ -7,10 +7,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:dayline/data.dart';
 import 'package:dayline/main.dart';
 import 'package:dayline/meta.dart';
+import 'package:dayline/pages/calendar_page.dart';
 import 'package:dayline/pages/journal_page.dart';
 import 'package:dayline/pages/settings_page.dart';
 import 'package:dayline/pages/track_page.dart';
 import 'package:dayline/theme.dart';
+import 'package:dayline/widgets/shared.dart';
 
 Future<void> _loadRoboto() async {
   final root = Platform.environment['FLUTTER_ROOT'];
@@ -45,15 +47,45 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       theme: buildTheme(),
       debugShowCheckedModeBanner: false,
-      home: page,
+      home: AppBackground(child: page),
     ));
     await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(seconds: 2));
   }
 
-  testWidgets('today', (tester) async {
+  testWidgets('home', (tester) async {
     final store = Store()..seedDemo();
     await pump(tester, Shell(store: store, update: null));
-    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/today.png'));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/home.png'));
+  });
+
+  testWidgets('calendar', (tester) async {
+    final store = Store()..seedDemo();
+    await pump(tester, Shell(store: store, update: null));
+    await tester.tap(find.text('Calendar'));
+    await tester.pump(const Duration(milliseconds: 500));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/calendar.png'));
+  });
+
+  testWidgets('day sheet', (tester) async {
+    final store = Store()..seedDemo();
+    await pump(tester, Shell(store: store, update: null));
+    await tester.tap(find.text('Calendar'));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.text('${DateTime.now().day}').last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/day_sheet.png'));
+  });
+
+  testWidgets('goal sheet', (tester) async {
+    final store = Store()..seedDemo();
+    final info = infoFor('fmge');
+    await pump(tester, TrackPage(store: store, info: info, extras: extrasFor(store, info)));
+    await tester.tap(find.text('Add').first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/goal_sheet.png'));
   });
 
   testWidgets('fmge', (tester) async {

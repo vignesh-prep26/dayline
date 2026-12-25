@@ -34,7 +34,7 @@ class JournalView extends StatelessWidget {
             const Spacer(),
             FilledButton.icon(
               onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => TradeEditor(store: store)),
+                MaterialPageRoute(builder: (_) => AppBackground(child: TradeEditor(store: store))),
               ),
               icon: const Icon(Icons.add_rounded, size: 18),
               label: const Text('Trade'),
@@ -77,7 +77,7 @@ class JournalView extends StatelessWidget {
     final r = t.resultR;
     return AppCard(
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => TradeEditor(store: store, trade: t)),
+        MaterialPageRoute(builder: (_) => AppBackground(child: TradeEditor(store: store, trade: t))),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -226,6 +226,7 @@ class _TradeEditorState extends State<TradeEditor> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text(widget.trade == null ? 'New trade' : 'Edit trade'),
         actions: [

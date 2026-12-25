@@ -81,6 +81,7 @@ class _SettingsPageState extends State<SettingsPage> {
     final s = widget.store;
     final notes = s.people.fold<int>(0, (a, p) => a + p.notes.length);
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),

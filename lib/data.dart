@@ -64,17 +64,44 @@ class Entry {
       );
 }
 
+class Goal {
+  String id;
+  String text;
+  String targetDate;
+  bool done;
+
+  Goal({required this.id, this.text = '', this.targetDate = '', this.done = false});
+
+  Map<String, dynamic> toJson() =>
+      {'id': id, 'text': text, 'targetDate': targetDate, 'done': done};
+
+  static Goal fromJson(Map<String, dynamic> j) => Goal(
+        id: (j['id'] ?? '') as String,
+        text: (j['text'] ?? '') as String,
+        targetDate: (j['targetDate'] ?? '') as String,
+        done: j['done'] == true,
+      );
+}
+
 class TrackData {
   String goal;
   String week;
   final Map<String, Entry> entries;
+  final List<Goal> goals;
 
-  TrackData({this.goal = '', this.week = '', Map<String, Entry>? entries}) : entries = entries ?? {};
+  TrackData({
+    this.goal = '',
+    this.week = '',
+    Map<String, Entry>? entries,
+    List<Goal>? goals,
+  })  : entries = entries ?? {},
+        goals = goals ?? [];
 
   Map<String, dynamic> toJson() => {
         'goal': goal,
         'week': week,
         'entries': entries.map((k, v) => MapEntry(k, v.toJson())),
+        'goals': goals.map((g) => g.toJson()).toList(),
       };
 
   static TrackData fromJson(Map<String, dynamic>? j) {
@@ -86,10 +113,18 @@ class TrackData {
         if (v is Map) e['$k'] = Entry.fromJson(Map<String, dynamic>.from(v));
       });
     }
+    final goals = <Goal>[];
+    final rawGoals = j['goals'];
+    if (rawGoals is List) {
+      for (final g in rawGoals) {
+        if (g is Map) goals.add(Goal.fromJson(Map<String, dynamic>.from(g)));
+      }
+    }
     return TrackData(
       goal: (j['goal'] ?? '') as String,
       week: (j['week'] ?? '') as String,
       entries: e,
+      goals: goals,
     );
   }
 }
@@ -239,6 +274,7 @@ class Store extends ChangeNotifier {
       }
     }
     if (kSeedDemo && raw == null) _seed();
+    migrate();
     loaded = true;
     notifyListeners();
   }
@@ -276,13 +312,46 @@ class Store extends ChangeNotifier {
 
   Map<String, dynamic> toJson() => {
         'app': 'dayline',
-        'schema': 1,
+        'schema': 2,
         'savedAt': DateTime.now().toIso8601String(),
         'tracks': tracks.map((k, v) => MapEntry(k, v.toJson())),
         'trades': trades.map((t) => t.toJson()).toList(),
         'people': people.map((p) => p.toJson()).toList(),
         'thoughts': thoughts.map((t) => t.toJson()).toList(),
       };
+
+  /// Brings older saves forward: a single 2027 goal becomes a goal with no date.
+  void migrate() {
+    for (final id in trackIds) {
+      final t = tracks[id]!;
+      if (t.goals.isEmpty && t.goal.trim().isNotEmpty) {
+        t.goals.add(Goal(id: newId(), text: t.goal.trim()));
+      }
+    }
+  }
+
+  void addGoal(String trackId, String text, String targetDate) {
+    tracks[trackId]!.goals.add(Goal(id: newId(), text: text, targetDate: targetDate));
+    touch();
+  }
+
+  void updateGoal(String trackId, Goal goal) {
+    final list = tracks[trackId]!.goals;
+    final i = list.indexWhere((g) => g.id == goal.id);
+    if (i >= 0) list[i] = goal;
+    touch();
+  }
+
+  void removeGoal(String trackId, String goalId) {
+    tracks[trackId]!.goals.removeWhere((g) => g.id == goalId);
+    touch();
+  }
+
+  int loggedCountOn(String date) =>
+      trackIds.where((id) => tracks[id]!.entries.containsKey(date)).length;
+
+  List<String> tracksLoggedOn(String date) =>
+      trackIds.where((id) => tracks[id]!.entries.containsKey(date)).toList();
 
   void touch() {
     notifyListeners();
@@ -476,7 +545,10 @@ class Store extends ChangeNotifier {
   // ---- demo seed (preview builds only) ------------------------------------
 
   /// Loads the demo content used by preview builds and golden tests.
-  void seedDemo() => _seed();
+  void seedDemo() {
+    _seed();
+    migrate();
+  }
 
   void _seed() {
     final now = DateTime.now();
@@ -500,6 +572,23 @@ class Store extends ChangeNotifier {
     tracks['social']!
       ..goal = 'One long video a week, a reel and a story daily, one X post daily.'
       ..week = '1 long video, 7 reels, 7 stories, 7 X posts.';
+
+    tracks['fmge']!.goals.addAll([
+      Goal(id: newId(), text: 'Finish Pathology and Pharmacology revision', targetDate: '2027-03-31'),
+      Goal(id: newId(), text: 'Two full Grand Test cycles before June', targetDate: '2027-06-15'),
+    ]);
+    tracks['trading']!.goals.add(Goal(
+        id: newId(), text: 'Order flow and volume profile, one concept a week', targetDate: '2027-02-28'));
+    tracks['career']!.goals.addAll([
+      Goal(id: newId(), text: 'Second payout on the funded account', targetDate: '2027-06-30'),
+      Goal(id: newId(), text: 'Zero rule breaches for a full month', targetDate: '2027-01-31'),
+    ]);
+    tracks['family']!.goals.add(Goal(
+        id: newId(), text: 'Call amma every night, no missed weeks', targetDate: '2027-12-31'));
+    tracks['health']!.goals.add(Goal(
+        id: newId(), text: 'Train 4x a week and sleep 7h', targetDate: '2027-03-31'));
+    tracks['social']!.goals.add(Goal(
+        id: newId(), text: '52 long videos in 2027', targetDate: '2027-12-31'));
 
     void e(String id, int back, String did, int? min, int? rating, [String note = '']) {
       tracks[id]!.entries[d(back)] = Entry(did: did, minutes: min, rating: rating, note: note);
