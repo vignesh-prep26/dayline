@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 /// Bump both of these with every release.
-const String kAppVersion = '1.1.0';
-const int kAppBuild = 3;
+const String kAppVersion = '1.1.1';
+const int kAppBuild = 4;
 
 const String kManifestUrl =
     'https://raw.githubusercontent.com/vignesh-prep26/dayline/main/version.json';

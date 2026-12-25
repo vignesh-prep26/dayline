@@ -83,9 +83,13 @@ class _TrackPageState extends State<TrackPage> {
             FadeSlideIn(index: 0, child: _head(info)),
             const SizedBox(height: 14),
             FadeSlideIn(index: 1, child: _goalsCard(info)),
+            if (info.formats.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              FadeSlideIn(index: 2, child: _targets(info)),
+            ],
             const SizedBox(height: 12),
             FadeSlideIn(
-              index: 2,
+              index: 3,
               child: _textCard('A GOOD WEEK', 'A good week', data.week, info.weekHint,
                   (v) => store.setWeek(info.id, v)),
             ),
@@ -276,6 +280,52 @@ class _TrackPageState extends State<TrackPage> {
                   ),
                 ),
               ),
+        ],
+      ),
+    );
+  }
+
+  Widget _targets(TrackInfo info) {
+    final counts = store.formatCounts(info.id, 7);
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('THIS WEEK', style: T.label),
+          const SizedBox(height: 12),
+          for (final f in info.formats) ...[
+            Row(
+              children: [
+                Expanded(child: Text(f, style: T.body.copyWith(fontSize: 13))),
+                Text(
+                  '${counts[f] ?? 0}/${info.targets[f] ?? 0}',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    color: (counts[f] ?? 0) >= (info.targets[f] ?? 0) ? C.up : C.muted,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(
+                    begin: 0,
+                    end: ((counts[f] ?? 0) / (info.targets[f] ?? 1)).clamp(0.0, 1.0)),
+                duration: const Duration(milliseconds: 700),
+                curve: Curves.easeOutCubic,
+                builder: (context, v, _) => LinearProgressIndicator(
+                  value: v,
+                  minHeight: 5,
+                  backgroundColor: Colors.white.withValues(alpha: 0.08),
+                  valueColor: AlwaysStoppedAnimation<Color>(info.color),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
         ],
       ),
     );

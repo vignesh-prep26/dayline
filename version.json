@@ -1,7 +1,7 @@
 {
-  "version": "1.1.0",
-  "buildNumber": 3,
-  "apkUrl": "https://github.com/vignesh-prep26/dayline/releases/download/v1.1.0/dayline-1.1.0.apk",
-  "releaseNotes": "Glass redesign with a portfolio home: completion ring, best streak, this-week chart, six track tiles with weekly rings and the social targets card. New 2027 calendar with per-day dots, tap any day to log or edit it. Goals per track with target dates and days left. Animated rings, counters and card entrances, haptics on logging. Your existing data carries over.",
+  "version": "1.1.1",
+  "buildNumber": 4,
+  "apkUrl": "https://github.com/vignesh-prep26/dayline/releases/download/v1.1.1/dayline-1.1.1.apk",
+  "releaseNotes": "Glass redesign with a portfolio home: completion ring, best streak, this-week chart, six track tiles with weekly rings and the social targets card. New 2027 calendar with per-day dots, tap any day to log or edit it. Goals per track with target dates and days left. The social track page shows this week's targets (long video, reels, stories, X posts). Animated rings, counters and card entrances, haptics on logging. Your existing data carries over.",
   "forceUpdate": false
 }
