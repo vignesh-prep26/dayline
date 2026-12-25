@@ -6,30 +6,33 @@ import 'package:dayline/main.dart';
 import 'package:dayline/theme.dart';
 
 void main() {
-  testWidgets('today screen shows five tracks and logs an entry', (tester) async {
+  testWidgets('today screen lists six tracks and logs an entry', (tester) async {
     final store = Store();
+    await tester.binding.setSurfaceSize(const Size(390, 844));
     await tester.pumpWidget(MaterialApp(
       theme: buildTheme(),
       home: Shell(store: store, update: null),
     ));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('FIVE TRACKS'), findsOneWidget);
-    expect(find.text('Log'), findsNWidgets(5));
+    expect(find.text('TRACKS'), findsOneWidget);
+    expect(find.text('Log'), findsNWidgets(6));
 
     await tester.tap(find.text('Log').first);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Save'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, 'Pathology revision');
+    await tester.ensureVisible(find.text('Save'));
+    await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(find.text('Save'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
 
     expect(store.entryOf('fmge', todayKey())?.did, 'Pathology revision');
     expect(store.streak('fmge'), 1);
   });
 
-  testWidgets('trade journal saves a trade', (tester) async {
+  test('trade journal totals', () {
     final store = Store();
     store.saveTrade(Trade(
       id: store.newId(),

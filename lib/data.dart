@@ -475,6 +475,9 @@ class Store extends ChangeNotifier {
 
   // ---- demo seed (preview builds only) ------------------------------------
 
+  /// Loads the demo content used by preview builds and golden tests.
+  void seedDemo() => _seed();
+
   void _seed() {
     final now = DateTime.now();
     String d(int back) => dayKey(now.subtract(Duration(days: back)));

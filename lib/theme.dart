@@ -18,16 +18,20 @@ class C {
 }
 
 class T {
+  static const String font = 'Roboto';
   static const h1 = TextStyle(
+      fontFamily: font,
       fontSize: 25, height: 1.15, fontWeight: FontWeight.w800, color: C.text, letterSpacing: -0.5);
   static const h2 =
-      TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: C.text, letterSpacing: -0.2);
-  static const h3 = TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: C.text);
-  static const body = TextStyle(fontSize: 14, height: 1.35, color: C.text);
-  static const small = TextStyle(fontSize: 12.5, height: 1.35, color: C.muted);
+      TextStyle(fontFamily: font, fontSize: 17, fontWeight: FontWeight.w700, color: C.text, letterSpacing: -0.2);
+  static const h3 = TextStyle(fontFamily: font, fontSize: 15, fontWeight: FontWeight.w700, color: C.text);
+  static const body = TextStyle(fontFamily: font, fontSize: 14, height: 1.35, color: C.text);
+  static const small = TextStyle(fontFamily: font, fontSize: 12.5, height: 1.35, color: C.muted);
   static const label = TextStyle(
+      fontFamily: font,
       fontSize: 10.5, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: C.muted);
   static const big = TextStyle(
+      fontFamily: font,
       fontSize: 30, fontWeight: FontWeight.w800, color: C.text, letterSpacing: -1.0, height: 1.0);
 }
 
@@ -59,14 +63,14 @@ ThemeData buildTheme() {
       height: 64,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       labelTextStyle: const WidgetStatePropertyAll(
-          TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: C.muted)),
+          TextStyle(fontFamily: T.font, fontSize: 10, fontWeight: FontWeight.w600, color: C.muted)),
       iconTheme: const WidgetStatePropertyAll(IconThemeData(size: 22, color: C.muted)),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: C.surface2,
       isDense: true,
-      hintStyle: const TextStyle(color: C.muted, fontSize: 14),
+      hintStyle: const TextStyle(fontFamily: T.font, color: C.muted, fontSize: 14),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       border: const OutlineInputBorder(borderRadius: radius, borderSide: BorderSide.none),
       enabledBorder: const OutlineInputBorder(borderRadius: radius, borderSide: BorderSide.none),
@@ -79,15 +83,15 @@ ThemeData buildTheme() {
         foregroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         shape: const RoundedRectangleBorder(borderRadius: radius),
-        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+        textStyle: const TextStyle(fontFamily: T.font, fontSize: 14, fontWeight: FontWeight.w700),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(foregroundColor: C.muted, textStyle: const TextStyle(fontSize: 13)),
+      style: TextButton.styleFrom(foregroundColor: C.muted, textStyle: const TextStyle(fontFamily: T.font, fontSize: 13)),
     ),
     snackBarTheme: const SnackBarThemeData(
       backgroundColor: C.surface2,
-      contentTextStyle: TextStyle(color: C.text),
+      contentTextStyle: TextStyle(fontFamily: T.font, color: C.text),
       behavior: SnackBarBehavior.floating,
     ),
     dividerColor: C.line,
